@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - InnovateTech Solutions</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 导航栏 */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            border-radius: 8px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #4e54c8;
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* 公司简介 */
+        .about-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 36px;
+            color: #333;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #4e54c8;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .about-image {
+            flex: 1;
+            height: 400px;
+            background-color: #f0f2f5;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 18px;
+        }
+        
+        /* 管理层介绍 */
+        .team-section {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .team-members {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .team-member {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            text-align: center;
+            width: 300px;
+            transition: transform 0.3s;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+        
+        .member-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 14px;
+        }
+        
+        .member-name {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .member-position {
+            color: #4e54c8;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .member-bio {
+            color: #666;
+        }
+        
+        /* 产品信息 */
+        .products-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .product-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            width: 350px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .product-name {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .product-description {
+            color: #666;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            width: 23%;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #8f94fb;
+        }
+        
+        .footer-column p, .footer-column a {
+            color: #bbb;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #bbb;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .footer-column {
+                width: 48%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .footer-column {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon">IT</div>
+                    <div class="logo-text">InnovateTech</div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="container">
+            <h1>About InnovateTech Solutions</h1>
+            <p>Driving innovation through cutting-edge technology solutions for businesses worldwide</p>
+        </div>
+    </section>
+
+    <!-- 公司简介 -->
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title">Our Story</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Pioneering the Future of Technology</h3>
+                    <p>Founded in 2023, InnovateTech Solutions is a forward-thinking technology company dedicated to helping businesses transform through innovative digital solutions. Our mission is to bridge the gap between complex technological challenges and practical, effective solutions.</p>
+                    <p>With a team of experienced professionals and a passion for innovation, we've quickly established ourselves as a trusted partner for businesses looking to leverage technology for growth and efficiency.</p>
+                    <p>Our core values of integrity, innovation, and excellence guide everything we do, from product development to client relationships.</p>
+                </div>
+                <div class="about-image">
+                    [Company Office Image]
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 管理层介绍 -->
+    <section class="team-section">
+        <div class="container">
+            <h2 class="section-title">Our Leadership</h2>
+            <div class="team-members">
+                <div class="team-member">
+                    <div class="member-photo">[Photo]</div>
+                    <h3 class="member-name">Sarah Johnson</h3>
+                    <p class="member-position">CEO & Founder</p>
+                    <p class="member-bio">With over 15 years in the tech industry, Sarah founded InnovateTech with a vision to make advanced technology accessible to businesses of all sizes.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">[Photo]</div>
+                    <h3 class="member-name">Michael Chen</h3>
+                    <p class="member-position">CTO</p>
+                    <p class="member-bio">Michael leads our technical team with expertise in AI, cloud computing, and software architecture. He previously held senior positions at leading tech firms.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">[Photo]</div>
+                    <h3 class="member-name">Emily Rodriguez</h3>
+                    <p class="member-position">COO</p>
+                    <p class="member-bio">Emily ensures our operations run smoothly and efficiently. Her background in business management and process optimization drives our operational excellence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品信息 -->
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            <div class="products">
+                <div class="product-card">
+                    <div class="product-icon">AI</div>
+                    <h3 class="product-name">IntelliAI Platform</h3>
+                    <p class="product-description">Our flagship AI platform that helps businesses automate processes, gain insights from data, and enhance decision-making with machine learning algorithms.</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">CL</div>
+                    <h3 class="product-name">CloudSync Suite</h3>
+                    <p class="product-description">A comprehensive cloud solution that enables seamless data synchronization, secure storage, and scalable computing resources for growing businesses.</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">CX</div>
+                    <h3 class="product-name">Customer360</h3>
+                    <p class="product-description">An integrated customer experience platform that unifies customer data, automates engagement, and provides actionable insights to improve satisfaction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>InnovateTech</h3>
+                    <p>Transforming businesses through innovative technology solutions.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <a href="#">Home</a>
+                    <a href="#">About Us</a>
+                    <a href="#">Products</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <p>123 Tech Avenue</p>
+                    <p>San Francisco, CA 94107</p>
+                    <p>info@innovatetech.com</p>
+                    <p>+1 (555) 123-4567</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 InnovateTech Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
